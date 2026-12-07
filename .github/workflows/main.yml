@@ -1,0 +1,52 @@
+name: Build Core Voice
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Unpack CoreVoice.zip (if present)
+        run: |
+          if [ -f CoreVoice.zip ]; then
+            unzip -o CoreVoice.zip -d _unpacked
+            shopt -s dotglob
+            if [ -d _unpacked/CoreVoice ]; then
+              cp -a _unpacked/CoreVoice/. .
+              rm -rf _unpacked/CoreVoice
+            else
+              cp -a _unpacked/. .
+            fi
+            rm -rf _unpacked
+            shopt -u dotglob
+            echo "Archive unpacked into repository root"
+            ls -la
+          else
+            echo "CoreVoice.zip not found - building from repository files"
+          fi
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Set up Gradle 8.8 (Loom-compatible)
+        uses: gradle/actions/setup-gradle@v3
+        with:
+          gradle-version: "8.8"
+
+      - name: Build mod
+        run: gradle build --no-daemon -p .
+
+      - name: Upload built jars
+        uses: actions/upload-artifact@v4
+        with:
+          name: CoreVoice-jars
+          path: "**/build/libs/*.jar"
