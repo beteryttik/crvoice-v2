@@ -1,0 +1,356 @@
+name: Build Core Voice
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Restore sources from embedded archive
+        run: |
+          rm -f /tmp/cv.zip.b64
+          echo 'UEsDBBQAAAAIAIGVhV2ptnyYJgAAACQAAAAUAAAAQ29yZVZvaWNlLy5naXRpZ25vcmVLKs3MSdHn0ksvSkzJSdXnKirN0+fS0kvO' >> /tmp/cv.zip.b64
+          echo 'SSwu5tLLTElN1OcCAFBLAwQUAAAACACBlYVd+xfDNYkAAADIAAAAGQAAAENvcmVWb2ljZS9zZXR0aW5ncy5ncmFkbGVVTrsOwjAM' >> /tmp/cv.zip.b64
+          echo '3PMV3gJLu4OYkNiQ+gtuMCEoiSvX7VLl32kjqMRt99DdDXHyId8xo6dEWWExsEJo4DEoS6DxK21IOFOGBTImggvYG/YSnD3DJHHj' >> /tmp/cv.zip.b64
+          echo 'L9VhPLVtzTXP6ibXZNLWQvmvua5rgvFw3GUv+IjU1Ucdi+5mMcUIs3bCb3La/OYdC80cHFnzAVBLAwQUAAAACACBlYVdXhSV0cMB' >> /tmp/cv.zip.b64
+          echo 'AACiAwAAFgAAAENvcmVWb2ljZS9idWlsZC5ncmFkbGWNU12L1DAUfe+vCEXoDDjZDxSlsA+yKCq4K+74XLLJbSfd9iYkad1hmP/u' >> /tmp/cv.zip.b64
+          echo 'zfRj6yBiXtqcnJx77kds01UaPTskjJZWLCvFo9Ny0xjTZqwH57VBll3xt5uHuw/fHz7fb7OZW4teZMkxSSbeDbPO1CADb40qRjSp' >> /tmp/cv.zip.b64
+          echo 'nOns8kz0gMUJTR6FB3Zgwsmd7sHfiRYWzAkuIq3AeEjRHFjjdTBOw+T8JHkLGJxoVutoSYEFVIByQdII0okysFSalizWAqt8RvNX' >> /tmp/cv.zip.b64
+          echo 'h9nhhE05HNMxjLUaK89ShMCHUrUy3wuHi9txW0zUY95fj5eN+tLaBlqyKUIs158qc+WFAreQG4BzJ/8WG382wup88fsiOoBnohcX' >> /tmp/cv.zip.b64
+          echo '7N52nkmjQLLSONYbLYH2rXXgT8089f4ssgLq6fMO8AkabkjhTZ2Pn2t+yS8HdY2y6RT8D536R0YlhfwB3nROzj3UaLvgOZ1acGHP' >> /tmp/cv.zip.b64
+          echo '0jGD9PU8NNPYRXqpG/DfRKAxwmqVDlnH4eS1p0vrUTUueLYC1Ytg/lfBY/QWhH/y/JcOu+3ewuorPYNbKhHFWnNpsNRV5+CjkLvJ' >> /tmp/cv.zip.b64
+          echo 'dKA0Y6k8p4E0irzQkKc/t58279NzhoMG4qO4YVfvKNhvUEsDBBQAAAAIAIGVhV1/n1I4+wIAAGIFAAATAAAAQ29yZVZvaWNlL1JF' >> /tmp/cv.zip.b64
+          echo 'QURNRS5tZH1Uy07bQBTd+yuuxCaRHLuvFQukkFCoFJoIAVJXYIJp3aZxZJIido7Dq0qBLrrqrn9gQlwcYuAXZn6hX9Jzxw6JWLDw' >> /tmp/cv.zip.b64
+          echo 'Yzwz97zueI5KrmfTpuvUbU1boPVPNtX5i7tHh27Ho288Y2jaW2vHc+oFkYh7MSRxjcdY3MsungNcGJM8FaEMREhiKMbykladpl33' >> /tmp/cv.zip.b64
+          echo 'rL02vTRevTDezNPrckE8YPWNiOWJiPF2J+5kX4xmCup4l77sYeGD7Osa7r68FAmWRYSdA7XrVsQkuySPsSXAKOIl+PbBfI8CiYhQ' >> /tmp/cv.zip.b64
+          echo '94IYjBZ1kufySB7h460MZB8bpY/BEK85TKEGiQEvjuR3XD5kHKMKgMHxGlp68owrYhSpmuwA8xjiGuXhztwciT+ozbwZo8dFtAJt' >> /tmp/cv.zip.b64
+          echo 'K/vMbfrn/2LyKIyNcIk5xljqg/+RUhTqVG119gsQw4XBVaeNco3HYwaGoMCE38xvwPdnZDHyR8/ttCbIM47OE4MpI8NUEksFJ58T' >> /tmp/cv.zip.b64
+          echo 'kD8wClHwJEXM4sGQMYNJtCsbZcaoW43GBOLZmNAVYgTJIZwJMJMQJjDP4cWQACswd6J0jlTlhmM321ntacrYlUPE5qK5aa6ay3md' >> /tmp/cv.zip.b64
+          echo 'mTAC4HvMHgbFrFVeIMpY4QBmmAEAWslMiJ1Cv8bTZmFUq+VM5fTEFTuPVXdKlOr1K9lXlC8pt7xW3ahtldaWiutLZZ1KxUplq1gq' >> /tmp/cv.zip.b64
+          echo 'LdUwVPKG0jfyj8lzhyvtA6by2Eb8jdMG98zrz5Y3cyipWHuX9Rf4MH3s1pCutduwaafjNHa3KQd9Y7b6VLVHJG5o2WmvdHaoWG87' >> /tmp/cv.zip.b64
+          echo 'bnNfsThwvS97DfeAVi2naRx+bRA0/uW40PzcdQlIjdN2EtFMW7NzsLSrid+qT9jK7rzyELq4O2+UrpAVcBs+OQjZWUrlM9B4Yju3' >> /tmp/cv.zip.b64
+          echo 'K1PA+n6aJauYidvQxE+U4gDvC1xXNWcAxU//I7FK9rGpZ72otuxmsaJTrVLKp44nKn0QoPVquZo22TnTS/8COGFp259xbhqfc4V8' >> /tmp/cv.zip.b64
+          echo 'lRGLJ8sijnC6I0mTfmCzUkcN7T9QSwMEFAAAAAgAgZWFXXW/o6etAAAAAQEAABsAAABDb3JlVm9pY2UvZ3JhZGxlLnByb3BlcnRp' >> /tmp/cv.zip.b64
+          echo 'ZXNNj8sKwjAURPf5ioBLaWjrA1xkJegfiLtwm1xjJI9y2wb9e+MD7fYMZ5hZ8H0i5KfkNPKKH6Ajp3lIhiWywhIYj+KWA5AdZHUO' >> /tmp/cv.zip.b64
+          echo '9/Y4T3og8B69HGlCxoKLqAkuo8pIg0tRNqKtxZo9gKIK0Pculp4PXHaT80asmE9gkH5KLZpNoZf3lBndbYvz7WNl4VwQNQuQMSpL' >> /tmp/cv.zip.b64
+          echo 'aeqlTkHo8iu/bjEgfXUZB9XBgCpCQPkPn1BLAwQUAAAACACBlYVdg+WdVnYCAADDBQAAJAAAAENvcmVWb2ljZS8uZ2l0aHViL3dv' >> /tmp/cv.zip.b64
+          echo 'cmtmbG93cy9NYWluLnltbI1U3WrUQBS+36c4rF7o4mzwB4QtSLWCoJeiN6WUSWaymW4yE+YnRelFFbxS8BV8hFK6WrTWV5i8kSez' >> /tmp/cv.zip.b64
+          echo '222Sbktvksw53/edb07mjKQFn8ALJ3IGW0pzeK9EwgcDJScDgNKZrHkDxJrKJONmAttQUCEf4NNYrmEH0/tKz9Jc7e8yYUpqE+QM' >> /tmp/cv.zip.b64
+          echo '9lRsGmrcSC80tJOGoDC42EnrSE4tNzakUKo0CxQAARlcbWU8mSlnQfNSGWGV/rBEADjTeKGJFUqaKFkiN6sng57IO1nSZBb2FrY2' >> /tmp/cv.zip.b64
+          echo '/ihKuCdSKDU3XNr7K0m0N4GD1RIAQdtA0h53ZwNsxmULh25kkyGqByUMdl2oz1kHX8yY0EDKy/SuVsp2MCZTpQVigCk7zVXcFagu' >> /tmp/cv.zip.b64
+          echo 'qdGqaDTqCUbw6FnEeBVJl+dwcNDlXUGvq+/W1r8D/oc/qj/53/6PP/In9Vd/jO+5PwMMnvsTP68P/U9/6s9wNQfEHtZfcIko8MeA' >> /tmp/cv.zip.b64
+          echo 'vHMEzP3f+huEj3+I++VP688hcVp/v30zUqVBWF6AkP0djTaQ0QEDJPhjKAzvNpQhjDtZpiS/fRd4kikYPtdJJioOF5XRhlWtMwuN' >> /tmp/cv.zip.b64
+          echo 'k2GHmBvA098K8dzwNdLd4ySVxb06yfBwh7EScgqpVkW7WCpybtrVUtEfibfcgivh9cs38PDpNRNluHUl2aMVbWbqArMvbDZpaeO8' >> /tmp/cv.zip.b64
+          echo 'Wy1i13AmgP10WrQno+GTimsT8lhsvZNXmrKc95xMQzDqGloEN6vHfaXFDVYo1h3nBX7RLSBEKsIoL5RsZm/cDMRNgFX3r9wpZa4o' >> /tmp/cv.zip.b64
+          echo 'CySLe9Tmmia6gCNUW5Fi7KZOLm+8i4qko4oXMUU4DEejKDiNchGbaDRG1HDwH1BLAwQUAAAACACBlYVd4IAmgTgBAABIAgAALAAA' >> /tmp/cv.zip.b64
+          echo 'AENvcmVWb2ljZS9zcmMvbWFpbi9yZXNvdXJjZXMvZmFicmljLm1vZC5qc29uXVA7a8MwEN7zKw7RqbiK3QeFQrukS4duIUvJcJXP' >> /tmp/cv.zip.b64
+          echo '8RVbEpJsCCH97ZWsPEw33fe479MdFgDCq5Z63JDzbLR4gapIKNfxKZRxNBpWJCZwvIjEzeE0HDOlsaeEr6IDNldLTV45tuFkW7cE' >> /tmp/cv.zip.b64
+          echo 'aSmYBvZmcDBtl/DwDtZ4TjLsMgiqxVDAzpnB+gJqdqQCKOy6ODms2XhAXQPpkZ3RPekAOEQYqGmi1MvcAIfQGudj+tesHawJe7Gd' >> /tmp/cv.zip.b64
+          echo 'FF2ctZ/qf36ss4tVLozeU/DLyyGWiZBW77JsFp7Ut2c0uL01rEOKPUQogj2ynkoo08vLPpkq5XtNZaJQdZzX/Zdm4upYZeE22o6n' >> /tmp/cv.zip.b64
+          echo 'Y1vS9SyzwW/HqjNYk0v93l5LWT3JUhRz/g4tX9unqqxJOWymP/1W8r6Uj2fuB0fMq6pnkZIXx8UfUEsDBBQAAAAIAIGVhV2/Tga4' >> /tmp/cv.zip.b64
+          echo 'HAQAAF8EAAA2AAAAQ29yZVZvaWNlL3NyYy9tYWluL3Jlc291cmNlcy9hc3NldHMvY29yZXZvaWNlL2ljb24ucG5n6wzwc+flkuJi' >> /tmp/cv.zip.b64
+          echo 'YGDg9fRwCQLSDSDMwQYkD9slnmZgYFHzdHEMqZjz9q6lT0igxNGPxk0RFzRUb3g8NgsQ0DloqHRMornRjTkrO3Fh524xvc5tUR2d' >> /tmp/cv.zip.b64
+          echo 'hZ0bL8xo6GQrSdkaNCXixJGuFbYaF9mE2jIUhQLTKs9UF08vrpO1StMr/v9+d7+jybZdiz6pt1zjuswtsFmEwZLVwY9xQjDDE8qZ' >> /tmp/cv.zip.b64
+          echo 'c/gSsizkXlx/Wr90mXiARm5Z4px5DEEW6cwnSp9mGz05fpNBRYarYQ6TwvMUBqv7hx+nMAjJrWfmqA76YVE5p15Zg8sur0TtnC/D' >> /tmp/cv.zip.b64
+          echo '5dnJv34efhbDIKQHMvqP8nzB95cNH4QwzIz7YdoZ8sBeeb+lqIPZTaUJZ/ZwLrhRM1MHaKoxo87zP9PvzOFcINHUVyrfx9jFUHNj' >> /tmp/cv.zip.b64
+          echo 'xYoKUYeQ443nj/cIM96o+bfbLnYOh8OixQxFP4xTc2aYBQYwfOaSfKonz3yNXeDaz/ef1FxP/mJo6ioK+V3BUyHeoLnOT4LV4dwr' >> /tmp/cv.zip.b64
+          echo 'Bp/6v/uvfP5RxhMh67CxxXRfrA3bCqaCwuZFz1IZAvsz5/cxZjMb1P7Tn54dfOwWwxILEQe2nWq9bydrxFf+z1mQvVh38sqHPxad' >> /tmp/cv.zip.b64
+          echo '7X70edPTrafUg5arOUxYfW66tkmWH2uCtLxSsRLD7fiM29en9wozMnzbd2LbOu34cywBPuvyswQ2XhWdau+rr6R1892x6ypB5/bd' >> /tmp/cv.zip.b64
+          echo 'FFFbr85w2U1v+nVGjzxwiC5n+Hew7L6DdIPu++uzn9Uy5ISXBNxjV7ipyVAEkv/B/fhvE5OCuyDD46lz9bsYVIyhcfY54r0wMAZn' >> /tmp/cv.zip.b64
+          echo 'MUSs/xCTwTRhKVQDw/e/jUDiPl8QwxOm/ykCn68+6lJwn6UGiux1C/7bzfv57qbZadtZpowngDrcmC1KNsiub5v0ovJa6/F+uQWr' >> /tmp/cv.zip.b64
+          echo 'VgkxFHw8VCnz4sb+FxvvxvIL9ucbbfRZL8mdEL1IMDe3emNxOHfZ+8zDa29/v1D5WIpB4ecmeV/f22Jy0XFxfVuzV0/wqjXZElUv' >> /tmp/cv.zip.b64
+          echo 'yf3gxMTDO0p+aqWlpTEw/P3b/OPPT+6wdTpHT5ywvnLtSGDUr99yphu3MjIzOy+b9so0mTHnzga55OTu/V0WVW9U0tIvz5g9+/CL' >> /tmp/cv.zip.b64
+          echo 'F9VXrl9nZJg1e/vi7eaZSTPvGYs5eHp+W143783hvp/JCd61snH7K6N7Ui8aih348UP9yhFz/RqZ7qMFmz//OnQcaHZGTo5Dbq6M' >> /tmp/cv.zip.b64
+          echo '/LEgj+WX1aa9tE1mvLOzWv75ubmHVoWmMjRcuyY2ZepU3T//vr+3N7C17e37Vvvi5cUf/V6O71nEFv0+GRwSvv7whwfcPnV/2zo7' >> /tmp/cv.zip.b64
+          echo 'PedYVJZdTJ500m6OZa2MuF6c4Rav/y93N8pdKmdWzQcG//X/IWueLOPEndl+s2bs+PJmkukREWDBweDp6ueyzimhCQBQSwMEFAAA' >> /tmp/cv.zip.b64
+          echo 'AAgAgZWFXbgDDQgTAgAAxwUAADQAAABDb3JlVm9pY2Uvc3JjL21haW4vamF2YS9jb20vY29yZXZvaWNlL0NvcmVWb2ljZS5qYXZh' >> /tmp/cv.zip.b64
+          echo 'hVNNj9owEL3nV4w4BUS9h/aGKlWClq60iFVX7bXyOk7iEuzINiC64r93HIdkshu2OeTDfvPmzfNLzcWOFxKE2TNhrDwaJeQiSdS+' >> /tmp/cv.zip.b64
+          echo 'NtYPl5ngVcWWeNtwjUV2cQNmdK4KtmweNzCFNYearcP9fTIt/cnYHfvOdeZKvpPhpfov/Ff4epL2SJC4x3L+bJXYC8ZrxTYmu9fK' >> /tmp/cv.zip.b64
+          echo 'K16pvwRnbMFclX/6wx5MUbyz8Y0Lb+wZ7bqbzRKYwRJ1QNMaPoAvg624YHI4m4OFqDDgPq6gNg47G82ruA6i5B5OypfQeOPmkCkr' >> /tmp/cv.zip.b64
+          echo 'BQ6IhjvAqaE0fifPLlDcJfXhuVICRMWdaxrHvii1knupvYPhePCSAF5tmfPc4yNXQcCTt0oXsNmuft+v4DNMOj8ni5tF0QJ42K7X' >> /tmp/cv.zip.b64
+          echo 'X39g0cASVkgfF9JJb8pkilY1fFYduZdXwpgUEG1gRhDkOKNd16MdwdJQRS+7hI317uPcON1hG/CXLXaxKpPUBhSQgdG9t+m0NTdc' >> /tmp/cv.zip.b64
+          echo 'cQo0JE7FKsOzdLro9qkiRGl5GiimUKKnRRK1KSUiRcSetoiYl7b/Jh7PIyY6nc4Heua0JeF8/fMxKwvl/FAtaczQ3MDeb8aYMKVz' >> /tmp/cv.zip.b64
+          echo 'QxMBqjMxm8PP1SM0P9rLZTKH11JbtksyEsk2QYiNb+FEwEp/sPoaKyx8W0dzhcXUKcJAEzdKM4yc9MMD7YkGaRxlonEM05DzpiOR' >> /tmp/cv.zip.b64
+          echo 'oCLNJfkHUEsDBBQAAAAIAIGVhV3JDuZwzAEAAKwEAABBAAAAQ29yZVZvaWNlL3NyYy9tYWluL2phdmEvY29tL2NvcmV2b2ljZS9j' >> /tmp/cv.zip.b64
+          echo 'bGllbnQvQ29yZVZvaWNlQ2xpZW50LmphdmGNk01P4zAQhu/5FXNMDhjtHqm0AoVIW0GhohVX5NpDsOo6ke2mYlH/O+M4StKP3a0P' >> /tmp/cv.zip.b64
+          echo 'kZ3xPPPOh2su1rxEENWGicpiUymBTGiFxk+SRG3qyvoja06717CbnLcLrjXL6TPjhti2v2bQs3e+skpsBOO1YnkbZ1bJqVFeca3+' >> /tmp/cv.zip.b64
+          echo '/O123LROURzDJny1ekfxKTSy5keHWyqxLoLRXYqyaCRaZcoA+b2VL+05ZLCi8lAZ6u1KKwFCc+egTz+GA4qhcRPiwbl84CsBWrfP' >> /tmp/cv.zip.b64
+          echo 'DVqrJLanDkj1klCZ4XYEpFnnFNYDfq6UkY5Ulsp5tGk26Y0nYlnxWjwth7v9BbQ3NzHPkftxwVjxdP+WP04J8bac5g8DJ1YKrn6N' >> /tmp/cv.zip.b64
+          echo 'lIW1+1AaIe1FciGw9nRkO+7mFp1DmWYZxP9B5Vj+OYJEimXwFNEZLmFQN7angK7bDv1CWESTGtwN3ZyRT/c/+x9+68/oOyxMWC2X' >> /tmp/cv.zip.b64
+          echo 'OrDw3CPzVVlqnJHvsfx9f9p3ln0Sx8SqhlzjnIxLOAp2fQ2O+krD93MBd3lezJdQ0ySgn5DB0tRdORo7GD3IrksgK3TgPxAoCd8D' >> /tmp/cv.zip.b64
+          echo 'Dx8zPZ1dZdfte563WMdCvLsWkf5D70G/RoIv499H7yHAPvkGUEsDBBQAAAAIAIGVhV21QAlf5QAAAN8BAAA+AAAAQ29yZVZvaWNl' >> /tmp/cv.zip.b64
+          echo 'L3NyYy9tYWluL2phdmEvY29tL2NvcmV2b2ljZS9jbGllbnQvQ2FsbEh1ZFN0YXRlLmphdmF9kLFuwzAMRHd/xSGTa6DOBwSd0iFd' >> /tmp/cv.zip.b64
+          echo 'shj9AEamHaGKZFByliD/Xsp129QwKnARcPfuyIHMB/UMEy61CcLXYA3Xxln2aVcU26pCcybhFjFRYnRBkM4Msb7XeTbkHA7vrxjI' >> /tmp/cv.zip.b64
+          echo 's6tRbYthPDlr0FlPDsZRjNir6jC2zYS4FdA3iL3mX8aq+hSCY/KwXpsoeLcmalKORc5kOdKF8YLNRmtO2q/YJS++zcTcoXzCDcJp' >> /tmp/cv.zip.b64
+          echo 'lIck3Ff8c1TPaf+T9uj+7bDu1zu205HKmeRVmv3fsVo9yajuP9v4/4FGd5JygenIxSVHr6KUe/EJUEsDBBQAAAAIAIGVhV3oi+FQ' >> /tmp/cv.zip.b64
+          echo '/QEAALgDAABFAAAAQ29yZVZvaWNlL3NyYy9tYWluL2phdmEvY29tL2NvcmV2b2ljZS9jbGllbnQvQ29yZVZvaWNlTWVudVNjcmVl' >> /tmp/cv.zip.b64
+          echo 'bi5qYXZhnVLNbhMxEL7vU4xy2o1WTlVxIhdoEZwqEEX8HF17krXqtVe2NwmqKgWQuCBxgSsSj1BRVUpLf17B+wo8CbaTVDlAkZjL' >> /tmp/cv.zip.b64
+          echo '7tjffPPNfG4oO6RjBKZrwrTBiRYMCZMClRtmmagbbRwodKQWCpmhI7e6JeNWkEeGTne1cjgL6H+BLTOIiuynz1/gkYm8SHTZoN/P' >> /tmp/cv.zip.b64
+          echo 'oA97VCioNYcaVQt5pd0hvoWd4j6MjW4bC1JYV8K0ErZBA4Zy0doSJlq2NVoSKZ5EIFDGgpQwqtTGwkhLqafgKlzyQEMlOoexYJA1' >> /tmp/cv.zip.b64
+          echo '7YEUDJik1sJuWMzLuJi9oGApH4JEVNzCKj3KIMSq6g/4vIAjsG0QmMfpiBQODZV5L2IhgXtFMYTjLBE9eDpBYwTHTdrgDQcTugaS' >> /tmp/cv.zip.b64
+          echo 'jcUDc7MSRJis1q3F1xv/b0oYSU0dcJSOFiuVMZY0O8H9OLzieSAphrfXISM8tggLQ4M8an4lXLVfUa6neWz7PDGgKWFjBvg1/wr+' >> /tmp/cv.zip.b64
+          echo '1P/0J/6Hv/LX/gz8pT/zV93nXnlLv46p4K6CAWyXsL1VwtbscYr/FuK/dPPug7/xN92nQOu/+5Puo1/4RUy+heRd976bB1Xn/iIc' >> /tmp/cv.zip.b64
+          echo '+tOUXIbkOl75xd0a7yWND1NsaEy2kpUxyYy1EWsTlutfVtzl8IHWEqkCW+lW8mc0VKeHY9C1RsGISovxjRxnvwFQSwMEFAAAAAgA' >> /tmp/cv.zip.b64
+          echo 'gZWFXaDTX4JYBAAAPwoAAD0AAABDb3JlVm9pY2Uvc3JjL21haW4vamF2YS9jb20vY29yZXZvaWNlL2NsaWVudC9IdWRSZW5kZXJl' >> /tmp/cv.zip.b64
+          echo 'ci5qYXZhnVXrahtHFP6vpzgECru2tFrJslusXnDlOjbEJtRpjUlDGc3OagePZpbdkSXTGEIo9EdL+wbtOxQKIa3zDKs36jmzK1m3' >> /tmp/cv.zip.b64
+          echo 'uDRrI41mvjnnfN+5bMr4FRsI4GYYcJOJayO5CLiSQtturSaHqcksaGGDodSCZyy21WlwOtvoVeiHwIORDA4zNu4ZbcXkP8AjK1Uw' >> /tmp/cv.zip.b64
+          echo 'ZDYJTpnN5OTcYpQYTXNrqwZbcPzNISh2I7J9+tWAdKRyqQeQp0LwBMbsWgDrG/w0Yw1Sx6bEcaYUpEwLBWNpE7hsnkEitc3BuxI3' >> /tmp/cv.zip.b64
+          echo 'OQyUGcM4EbpEZmgz98urw5EVzUiwGA8lNzovLcQsQldaYqzSaIQ2a+morySHWGqmgCuW53A8ir4WOhKZyOCHGuCTZvKaWQG5xYsz' >> /tmp/cv.zip.b64
+          echo 'MEYCTw/Ovnry/ZeP4TMIJ72wRX8dZO4ulZarO5ioCDJn1lsQFrid1CFWhllA2NWhUJb5lVt6FhSFYY5+8EIwENbtc5F7fneOpYjG' >> /tmp/cv.zip.b64
+          echo '95BzlEVEF1JHZnwhI5ssYpXBDFg5FIg/v8mtwHoaZRigfYabp1Ip6WzPLzSb0Gg0ZklDo5IzazLwZumkPNahn8lBYrVAHWOjMEM5' >> /tmp/cv.zip.b64
+          echo 'DJG+EtdC+WRhbrAk7Q4whm+pkFF5ZGqFi945ekLHSxxj8Mo7n0MYhO14UayZCH2WkVS73bUTPsH9MTShXYcbXO6Ey5iYGBFQUkq7' >> /tmp/cv.zip.b64
+          echo '+PWps4ar7e1VV/cs0oTlpKTnFG1Cqx3GsA3Sh4/AcxCfMpkET0+6aybIXYKXO3iDfPvgOSzr5+UC5fWcB9/H6m6F+OH2sRG9Vlyv' >> /tmp/cv.zip.b64
+          echo 'NNyCT3x/s3VuFPLC8MLJ0VHoHni5LvnjzIzSHmG9TZaorGIsDA9FbJQab7mgJfkmPRuQ1GHjKX7vIKJehrJi/LZ2v1qtt4Uh4PWN' >> /tmp/cv.zip.b64
+          echo 'tWYIrsL8fWCci9Rim+MY0qLscJoJVIzlnFgsNyqcHhqbE5b5icYximjaRsYbCimldsJk1jHDlKEOLsoKatBZg2inVEd7K3U01yqd' >> /tmp/cv.zip.b64
+          echo 'EMJd28YrDo4L1Gk2O1bEOLc0yBxvQTlbihmT1HMHZ2woPH/dZ0SjBZsYh1f0DOfLBYpynjCcAN7K/CdbJxqnk+ZoKaBhNJt69bXU' >> /tmp/cv.zip.b64
+          echo 'O/PO8ZxJ2UOOzV4dqLDoWQnJTRkaEIvN0QlD6ov2endS1npVrVa3sAvhi8r84W7nCPbLH2EvXO3dGX/i/X/YwqPnly+g+GP6qnhT' >> /tmp/cv.zip.b64
+          echo '3E1/m76e/vKo4tkKK45tJDsPrw42G4n3yP8B7s/Q/e/T18Xb4u/iXXFXvNkYwk7noRDWW4degij30mvQc69AqZdHsRt4eH5JNb48' >> /tmp/cv.zip.b64
+          echo 'a5eHhMxP0Wi03iwfTv67URgefMyfF/+g+m8xB++mP5IIUPw5/ZkUmf46/an4q7h7gYJgpbk4y4LbxWdjKkou29S6iwI9xOvQqbSJ' >> /tmp/cv.zip.b64
+          echo 'WnMm4T5ELLtCKXOeCfwS0UDkkJvYqpvNzY+Zw39s+jYFvBceHNDo3VA3M/SGN/exoHHnYcLIyvhBzHu8lMxva7e1fwFQSwMEFAAA' >> /tmp/cv.zip.b64
+          echo 'AAgAgZWFXbWNd4DpAQAALgUAADoAAABDb3JlVm9pY2Uvc3JjL21haW4vamF2YS9jb20vY29yZXZvaWNlL2NsaWVudC9LZXliaW5k' >> /tmp/cv.zip.b64
+          echo 'cy5qYXZhjZTBbtswDIbveQrNhyLFAgE7Bz20Q5sNabehzTbkZMgK7bKWJUGSEwRD331yrCpyHbT1yab/jyJ/0taM16wCwlVDuTKw' >> /tmp/cv.zip.b64
+          echo 'VciBcoEg3XwywUYr44gER0tWGOQNDzeUaQw6WsO+QLlBWdHtF7qE/VX/9A2EBjNPszQogRtWuhdWaYdKJtDb8tahoN+lbt1vfxe1' >> /tmp/cv.zip.b64
+          echo 'ylRU7J4qQStR7uji9uavr163hUBOSpRMEC6YtWTZl2rJvwnxV1BYx1wUPjjjyyBfL1fXi5/3a3JBMt8g5cxBpQyCPRqV+UPGaY69' >> /tmp/cv.zip.b64
+          echo 'EMY5aOcD87d1G/D9SXhf2IBs31fp1j6u1IqJ+gMZW/eBc3ePaP0sD8ITSu/Ghhio0Dow0/PgbndFB7yPnfPTrI/knAmRzUg3qsO8' >> /tmp/cv.zip.b64
+          echo '8uX1Ol+fzyN59CSiIXSa/ZGwwaYIKg0y74Ij6iqhBrZFtovmTuXOx0f4n/TQ3skIds95g3wE3SXQ0djIhdAIWwTsOUzA4Nbv5Ilh' >> /tmp/cv.zip.b64
+          echo 'HdKENZasgRlB6byfJWtFN4p0PglWF74ECbskNu1XP/4YMvI5ZIzfIF3tNVBf38P6bpYcMotfUNLt638DfdmZ5Mi6SAADrjXSlzZs' >> /tmp/cv.zip.b64
+          echo 'fbB8hVICmCRof8UBXnKHWxhsYkg1HPIn33ErBDk7G76gPpkBa2Ezja4/T/4DUEsDBBQAAAAIAIGVhV2MAm94iQEAAP8DAAA/AAAA' >> /tmp/cv.zip.b64
+          echo 'Q29yZVZvaWNlL3NyYy9tYWluL2phdmEvY29tL2NvcmV2b2ljZS9jbGllbnQvVm9pY2VIdWRTdGF0ZS5qYXZhhVK9boMwEN55imsm' >> /tmp/cv.zip.b64
+          echo 'iCLokqWoU6I0Q5MlanfHHNSKwciYqFKVd+/ZGEJamlrCAvz93flqxk+sQOCqjLnSeFaCY8ylwMqkQSDKWmnz47Tb3+2+6oHJfA7d' >> /tmp/cv.zip.b64
+          echo 'B2zf1tAYZvAJmhrZSVQF1K1scAFla2jPkOVYLaDQqq1JWyodwzwJ6vYoBYdcVEwCl6xpwJls2+xg9eArAFq1Fmf7ZT0IflRKIquc' >> /tmp/cv.zip.b64
+          echo 'dtaLY5ZOYQXFc64rawrP8Pi52SyX9kkhSegMsSKJnLXSTAkcjLblOI09K5EkZjMq30G7+B5JTcrAqKKQuKNkYeTT2+WiEvXBvaTD' >> /tmp/cv.zip.b64
+          echo '/1FL4wJNGMUNGsvOQoeMOujlH7+1a8GNY98Va3rboT991x4W9vjoShA5XH8P5Rjd4p2E/UWJpiuJ8oFG02p/dynR7rGGQCPiUMsk' >> /tmp/cv.zip.b64
+          echo 'N5eK0YWjOdSI/OMVzyjH7N91074T3AOnRV2jqT8vdgZCPxAVzcLCjZcbZ+sxnhF7nN5OnsNNO7gp9QYOPs58FZkm9xPq+TbAL/re' >> /tmp/cv.zip.b64
+          echo 'xbkEl+AbUEsDBBQAAAAIAIGVhV1jnHzITQIAAEcFAAA4AAAAQ29yZVZvaWNlL3NyYy9tYWluL2phdmEvY29tL2NvcmV2b2ljZS9j' >> /tmp/cv.zip.b64
+          echo 'b25maWcvQ29uZmlnLmphdmGVVMlu2zAQvfsrBjlJQCILjQsUEHxosyFFlyBJ0TNNjSTGFCmQlO200L9nRMq24rgBOgdDnOVx3vCN' >> /tmp/cv.zip.b64
+          echo 'G8aXrETguk64NrjSgiN9qUKU2WQi6kYb56Ol1qXEpLRaJTf0k70X/NIKmaPZIzyxFUuETq6FxOyY8x6ZLzgS+m2E81hNu5CCA5fM' >> /tmp/cv.zip.b64
+          echo 'WrjwPcLfCZA1RqyYQ7COOcoohGIS+lq4vv12BXNQuPbn6CRwm+7JPlG/J3H2b5yeENw8/Pwx4IwIRnFi0d0ZdO75zgjlhCrJxw0S' >> /tmp/cv.zip.b64
+          echo 'SkSgATX0TWHw5ObwYTb7OMsOg76fS0GXK46UNfuUwc6mU6jZBs4vQxrk27xoITVf2vgQbV0J26AZ4Y3gCG2Ig2G5aO24eqG1RKbC' >> /tmp/cv.zip.b64
+          echo 'RZ+562ciaAZzKJi0mPXV/os8TWurM6fPHJPLMUYhNSNGbF/+WBm0lZY5VaVJOive8LesbkgJ/QP05NM0fZNSGFbjd9uPMB0NZ0dK' >> /tmp/cv.zip.b64
+          echo 'Uz8hCaz4g8dYIa/0rbpgK+xhnGkx25WjWgmjVY2K+AAWBXJ3dDR1WxQSfynSwJr6NVukw345k/KeRPEoatSte0BOmefpa2EMahsU' >> /tmp/cv.zip.b64
+          echo 'TYPLo3gQdm/OPI9OvYkCol7YCW7odW0Ux0ASbE2QaVIYXX8lkUZb1Yfl8iXx6XBP4tdo0H1vHTXreAXR1YZj4x9clIrWJKdmul3a' >> /tmp/cv.zip.b64
+          echo '0CUfliEcoxEOTyzNduwZeuPB073iThrLIRS8S9nTLWnXmKHH8ascJ/UyF8aOr9oWR/s/DliP9j+4wiTowjAvp/20HC3EKazjDLr/' >> /tmp/cv.zip.b64
+          echo 'GUo36SYvUEsDBBQAAAAIAIGVhV1YuqDyLAIAAA0GAAA7AAAAQ29yZVZvaWNlL3NyYy9tYWluL2phdmEvY29tL2NvcmV2b2ljZS9h' >> /tmp/cv.zip.b64
+          echo 'cGkvQ29yZVZvaWNlQXBpLmphdmG1VE1v2kAQvftXzDEgYt9Di+oYiFCjBoXQHqoqGq8H2LL2WrsLLUL575ndGpo2jtogxYeVPR/v' >> /tmp/cv.zip.b64
+          echo 'vfnw1ijWuCQQuoyFNrTVUlCMtexHkSxrbdxfLoFKxRkf/Xb/0uhNHV/58xhRkYsXmBspStG8eIqYtlS5eOTP18SOUThtdqww6XYj' >> /tmp/cv.zip.b64
+          echo '6MJ0kyspgH46qqzUFdiNWSCLgRu3IgOlLiystF4Df9GFTzFYSB0cPcAyl1QJaj7Fxjpdgi8U5pOet5JB53Gd1srGPv8j1Q5kBQjW' >> /tmp/cv.zip.b64
+          echo 'Ya4I6qaRVoPknmAFCh1z52yqlfTBTsOxT+dcE3xH48GSqP5VwEJWqEAotBYyjvzsI1MO3EcR8PNhvKmEF4JqUjG4rzE4mnx5MELo' >> /tmp/cv.zip.b64
+          echo 'f2aIJRR+WDmrgz0wdQEoBIs/CyEQxtXpw8NJDENpc6yKt+LwqGlAepHBm8OoTsGf1URi9QLyfD4Z8ugI12R6kPPkiYcq7ZeVZKv5' >> /tmp/cv.zip.b64
+          echo 'zdfA8h644wzDnr5rm8IArm5v5tP77HaU3o2G8D5gHJ6n+x2LkJkag7tLzqTirA0wDvvSA2XhfABLf+xhoQ2cbdGAggv2dEDFTVlL' >> /tmp/cv.zip.b64
+          echo 'L7zT/x/lz6Z70D6czC7TT8OT1D8DfRP9bZszgCy9vr5Ps2w0fXXn2wD/VC7+pVw0ygNtksDU6KXBsgziwz/C10PljFYBRB+vrpZa' >> /tmp/cv.zip.b64
+          echo 'w6LmRmMh0Lo7HVr79Hfjjd05+voNdL2xY6ahDotLuvBDGir8zRUulxmZLbN0E17mh+gRUEsDBBQAAAAIAIGVhV2Nkun9IgMAAAcK' >> /tmp/cv.zip.b64
+          echo 'AAA8AAAAQ29yZVZvaWNlL3NyYy9tYWluL2phdmEvY29tL2NvcmV2b2ljZS92b2ljZS9Wb2ljZVBhY2tldC5qYXZh1VVNb9pAEL3z' >> /tmp/cv.zip.b64
+          echo 'K+ZoUsch5BaaSomStEhJi0rTtEWoWuw1bGN2nfUahJr8985+GNbgoLS3cgA88+br7dtxTuIHMqUQi3kUC0kXgsU0Mt+9VovNcyEV' >> /tmp/cv.zip.b64
+          echo 'cKqiOeM0liRVUUHlgsoIjUshH6KheRxkZEXlFVdMrTaBv8iCRJyJ6GKl6EWZplT2ar5SsSy6u+tfYszRwUELDuCeSQqpkHOiTvXz' >> /tmp/cv.zip.b64
+          echo 'KBN8CgXlCZW3olBj33BDibZMMD2kGZkW41Ex09kL+lj9zSgfj3KyygRJxjqjAZ7ChKkOnEEuCqaY4CQLtekYTcsZK3IqEXvUystJ' >> /tmp/cv.zip.b64
+          echo 'xmKIM1IU8FXzMkDKqILfLcCPcxeKKPxJGaYB0831zfn7n4NPw/6X/qeP5zeY9bj3ioj7D/3h4OozwrtIicFLtiB6PIPUXLnZew3u' >> /tmp/cv.zip.b64
+          echo 'DRFN3jU1JeX6fJvjR2NwbFUd2I694QOvjdArGm6VCLcSth1r+qOQ5MimwGndSNZqcqHRDlIhbUqDdQNYj8utj7JqW+d/rjVvGp5S' >> /tmp/cv.zip.b64
+          echo 'NTR1AmwEJFWl5OvKzz7cjITwa92Bj3Yt1cB2ZpPcNlZPXzW7UwB5waCBbdqPqebYmsFJxhdhQmOR0MBlS4giITBuND9VM59ulkJg' >> /tmp/cv.zip.b64
+          echo 'rfAWup12VYuXWdZbozb3FCZlipRuDNFSkjywJTphVWET6kkC4zhdGkuAaSKc8gbvbNAOofboRW80hMEOFHj+ta427qE27WKwsT0Y' >> /tmp/cv.zip.b64
+          echo 'RwNy0IGnJwN+52aBw5d5qcvYzWeMert4ONd5pfeNp0qLcf5Fqu5QdX3oYwj1YKcB3I5gV+1hwRKK+Q5RVnj4p0CSpFivMXgDCUOl' >> /tmp/cv.zip.b64
+          echo '6KuCWxROLiHH3TzBcpHeZ7satGnumZrdUkWC3X0OqRRzPDohMkq4tzB9fblkolQ+O90O9nPcxS83VGS5Hv+F5DBlu85wXloBWfI0' >> /tmp/cv.zip.b64
+          echo '4frFMGRTzlIWE64umCrq8mqMMm+PvWFGletNVFORT0MKT2fbG3+neJDuNmT1We2Il/yBUXZ7i8Nd9DV6EZ3qn7Y5NT3ltyYmmqHf' >> /tmp/cv.zip.b64
+          echo 'Xw/90QR9Wfd4iE1r2a20mhJf8XLZ917ZI8ST/1aHlYI0D3tU9I8n8tz6A1BLAwQUAAAACACBlYVdd2hjQdgBAAAPBAAAPgAAAENv' >> /tmp/cv.zip.b64
+          echo 'cmVWb2ljZS9zcmMvbWFpbi9qYXZhL2NvbS9jb3Jldm9pY2Uvdm9pY2UvQXVkaW9QaXBlbGluZS5qYXZhlVNba9swFH73rziPTsjk' >> /tmp/cv.zip.b64
+          echo 'rAujwwzqZSkLpItZR1/KKIp00qixJSMpWdPi/77jRAl2CZTpwRfpu50jqeJizR8RhCmZMBa3Rglk+2caRaqsjPUgkZX8eYV6jQUz' >> /tmp/cv.zip.b64
+          echo '1caNnticXul7gO8ojET7Lm6iAy5K+v0I+tBMAu5nE7kXgUpVWCiNDEaXsP7xMoDSaDOAiyGUDpaWl+hYw73efwK3CA6L5QdhtOdE' >> /tmp/cv.zip.b64
+          echo 'lClUVC16KIxz8LRxFMiayoFfYQlxPhuDcrDiWhYoYbGDg7PtNbJJVG0WhRIgCk7sbCOVyUMkoPIKLFH7ZsGbMRkgXxQIrxHQCEzn' >> /tmp/cv.zip.b64
+          echo 'uafXUmlegNIern9lN5OH2+wmn01u4St8+TxMIUlCSVeh0IOEVVvuMZBbPQtdot6dh4UtONZCLW4l6lQR90LcZgRVCqXxb9svHl0O' >> /tmp/cv.zip.b64
+          echo 'h8MBfBzsZ1mW57PpOPs9nf98uJtPx5Ne+laEOfTflLcULP50QewWJMRq+YTAJ58ArjvBFzuP93+CQexWdLjotxJluwaLfmP1KUUA' >> /tmp/cv.zip.b64
+          echo 'N6BzkkeRQ6I4ODSH9IxmiM0CuEENutvZ9biab9FaJbHtSLdM0nGis9Jpvbc7eD2lDusp1CC4FyuIJ88CK6+MBvWo6cpKItdv2Md8' >> /tmp/cv.zip.b64
+          echo '/8Ouozr6B1BLAwQUAAAACACBlYVdFd0kTocGAAD2FAAAPAAAAENvcmVWb2ljZS9zcmMvbWFpbi9qYXZhL2NvbS9jb3Jldm9pY2Uv' >> /tmp/cv.zip.b64
+          echo 'dm9pY2UvVm9pY2VDbGllbnQuamF2Yb1XbW/UOBD+3l/h8gElbUiXgjiOUlCvL1BdK1Zse3xAFfImzq6PJA62s20F/e83Y8dZJ81u' >> /tmp/cv.zip.b64
+          echo 'QUIXqS+2Z8bz+sy4oslXOmMkEUWcCMkWgicsNr/3NjZ4UQmpe4dJzlmp47/Z7ZSXqdpzVCXTccFLlkiaaUd17jYOzXop81+6oDex' >> /tmp/cv.zip.b64
+          echo 'EnWZxooWVc7SeGvPP41R4BHVdCZpMQY9mV59PhHD56fw6yBNJVOqe1hrnseXl6dHoNLO1tYG2SJWRaJ4yl6RgickoZWuJSNP3hBR' >> /tmp/cv.zip.b64
+          echo '1YqwMhGpWV4ejYliZbqHfLiQLGF8Yc5S5qgqobjmoqQ5qXJ6OwUbYmDY2ajqaY7yc6oU+Qe92tz9fYPAV0m+oJoRpakGMp+Al7BZ' >> /tmp/cv.zip.b64
+          echo 'YnB8wozjHWgNaJVnpynZJz3PxzOmTxvmIIxRHybJ5j4p6zw3wtz39qdYcfOy5mkQklfm5ljSMhUF/huEQ+od1CkXY16xHMSTyv0D' >> /tmp/cv.zip.b64
+          echo 'GrDr7mGfvxtkoppY+yQLkYOvckamQuSMlhi/DxUrQXxGc8Ueoq41S3+SNmU0Y+VPk1/PuaqY5OVsmCHLBdUkh+Q558kZW7Ac6EZZ' >> /tmp/cv.zip.b64
+          echo 'l0jNMXEV+4Zn3aOLuWQ0dblqV1Gbb3bd5fBqAkTKBZPvher5k2MhmLMx3Aw1Yg5t2g6kJSQDJML3No94RgKXqmTfJllIljsm5p4A' >> /tmp/cv.zip.b64
+          echo 'F3H8JANDyl6m33U0ACACi0UJaaoD35w5GBIZ5bHSfY00hCFeWgsqIO2ev4+Wwn5lDG755K0nBT+bfo0N3dT0zTCkmkp9aCMzeDZu' >> /tmp/cv.zip.b64
+          echo 'wuQf3kEsdTInwfFNwirED8LCng4shkCVeqIxxJImHel3HY+1eQku6+rjyexkT2OaXQRAB1DWvd5U64mQBWRuVmi/hu1u8PzlaDTK' >> /tmp/cv.zip.b64
+          echo 'IvL0BfxE4MWaRTb7e27AWGXgQPbXrWYKJHWQID75eHB+/GVycD4+O54A1u52uTE6wQWVkH8YiTMEFETuRszkVmlWIFR1aQJQOuz7' >> /tmp/cv.zip.b64
+          echo 'FD/gjQXABhJEvl5b5HlPcUdufNoPLn5TYPx8RSS9bvxjNpYyr+6zAFYAcgQOux4/Jps2CnFSSwl10sQkjLk6LTWTsq4AuIJBW4wO' >> /tmp/cv.zip.b64
+          echo 'DQgBftR5OoGOBbpsWrQD6YFr4iBvXKv5hbig+deDRAMaQdx//CCb3d5/CP+ZskWfHooy4zNQxpwZLorpOuAL5yyjPXgkIiPfvSs4' >> /tmp/cv.zip.b64
+          echo 'eqAoC4W8Idkhz3b/ePEyG+ZC7NlcGhwiUGhe1myY3EArxKlKCrhDiwmu7UXDDE1c7TCA/nStLLZbAUhawwqAT2eY6AGuQhJ4DeKt' >> /tmp/cv.zip.b64
+          echo 'xUQ77MQnZwfvvnx6fzoZH3+EJjtar0/1FevQ52/UsRNBZO+NsIlsb0dO/RUyLcbFOOIEPsxZyQHcFeGFcc7KmZ5HXhuJvLYRDki/' >> /tmp/cv.zip.b64
+          echo '6+wMYB2flZBkELbvS9K7iDxqU+9JA2CPPOkd/AK1odJZIcoAcWc1mV+5K+FyCdFejXXb6/8KmAbyJqKWCWshT9T6PuR1aVZCHvB6' >> /tmp/cv.zip.b64
+          echo 'kPcA+sLPy4GgooyHcHBaZz4OPh/9+WI1Avb824ypvwEQu4lM0qrXx5sEB2Uj1LhJ8PVV0sz+QVqtoENEclPjQ3DkFTBZVL2Ktk8L' >> /tmp/cv.zip.b64
+          echo 'uChumlkQRsSuzoyiwVDJORVQXONIQPaFYRvTW5g/0YHWUqQY/RpktvDXaNcTvEKhnR1y8eHowytCqyq/Jc+OyIzycqeCZpVJUZDK' >> /tmp/cv.zip.b64
+          echo 'usA9oUiAHfHgjAgJbs/0NZX4PmKSCWgsN+E6ZLQdWAvTatagM2bxteSatR0K/q7OgN+AZA5bfCjrpv5qLOvTDYGZNy2DnHNs+0H7' >> /tmp/cv.zip.b64
+          echo '5AG97PTrHj/FXmNTj++oSd2WNW1ZvbdQuoL7U9veWv7rlr/zOLruSXDkXFnNkat5HBiVV5K3CnscTtMek319Qb66OcPn8eePHp95' >> /tmp/cv.zip.b64
+          echo 'ayPImubqM9l2O+SMlCv3ZvHhafClej/CxJbu8hhLunmLbLoXVoNISS4UW9HZmtebNRxHqmWV+FrlAmKi6mL54MQvg/ILcGTnZh/+' >> /tmp/cv.zip.b64
+          echo 'vPaKBNfb+2S3D77mMYkTjwEOGHmwwD7zK/KYjG5OTmDQJHaHbJOnV+T1a2gy/dcSaAKiA1QLzIQ+pPoPHvyaGATGupCcUz2P1Tco' >> /tmp/cv.zip.b64
+          echo 'DOTfARQWEA8cupZKw/ZuuNZVDu7a2dB1NN9OR6SahmLXU++Sq/VuVEsnbm938Uyhr3z3TcFV0I07Dmz2hl3ocnOdmY1VDidbg3wr' >> /tmp/cv.zip.b64
+          echo 'neV+J3eKG41+xcZelrRGtaMx2r03RGONXI7QxkFv3nRmk3tJMXXG3238B1BLAwQUAAAACACBlYVd+brAuEoCAACZBQAAQwAAAENv' >> /tmp/cv.zip.b64
+          echo 'cmVWb2ljZS9zcmMvbWFpbi9qYXZhL2NvbS9jb3Jldm9pY2Uvdm9pY2UvRW52aXJvbm1lbnRFZmZlY3RzLmphdmGlVNuK2zAQffdX' >> /tmp/cv.zip.b64
+          echo 'zEvBzsXJ9gIl6T6k3UALu2nJXlpYQlGUcSxqS0KWnS3L/ntHsp3rlpZWDzbSzJw5c45szfgPtkbgKo+5MlgpwTH2z3EQDDqdADow' >> /tmp/cv.zip.b64
+          echo 'lZUwSuYoLcvg4voLJMqATxqBKg0UYi2ZLQ1Cgv4du7I+cFZhMYIiVcZSCFdLagfIU1XHS7lCs2EWzQgytdGsKKALG7VcZlhnSLSp' >> /tmp/cv.zip.b64
+          echo 'i+ZIrTPBYSUKS2hCSZcw0ToTuAKNpq8JGy0oCVQCBjmKCg0skcgi6Iz9dN0ds0Ggy6UD45nruDfeNEmQ2wIeA6CljaiIHCSZYvZ+' >> /tmp/cv.zip.b64
+          echo '4Ym/LxM4J1qb5vT12+FwMYbBAM6GQ8gLMEKuYVkSkAlqlLqXF4FAtFEciyJs90Lq0vb2SQDKKmoouFVshOUphEfHbnFWIHyY3E1H' >> /tmp/cv.zip.b64
+          echo 'NDAJLz3HsMEcxq/eJNH4tOJ2djGdf53cTOfbukb+XenZ86Wz6c3HZ8oO275Moue7rzBhZWa35b5il/IU1M993VCW+YE6jzD7PL+a' >> /tmp/cv.zip.b64
+          echo 'XPb84L29YXoNuy1C418rtSe5071XWwi5eDiQu0lQpW2crk+EjDOUa5sudoTdd0BjWxCUOhzT6x1s82jb7R47VrdcIV1Hurfn7Z26' >> /tmp/cv.zip.b64
+          echo 'D0UEL9rdaaNdaUVFQt6LBX0pLUzHzXCY3OKKU1QCqA6TaVQHeA61OhFcMZvGOXsIr90+vvo0+343ubwlteuIkG1k8q2NVFF07KRb' >> /tmp/cv.zip.b64
+          echo 'jdOq9fk33rQX6dQelumU/bNBHkLTj80b9B/GNRj+1a1Jke5hbUXfn0d/UNXl/J1ET8EvUEsDBBQAAAAIAIGVhV0mLyBJiwIAAP8G' >> /tmp/cv.zip.b64
+          echo 'AAA9AAAAQ29yZVZvaWNlL3NyYy9tYWluL2phdmEvY29tL2NvcmV2b2ljZS9ncm91cC9Hcm91cE1hbmFnZXIuamF2YZVUTVPbMBC9' >> /tmp/cv.zip.b64
+          echo '+1csF8bOBOXeUDpAgOZAYUrptSPsjRHIlkeWncmU/PeuPhI7iaGtDok+Vu89vd11xdNXniOkqmCp0tgqkSLLtWqqaRSJolLa7B3y' >> /tmp/cv.zip.b64
+          echo 'SrBLWv20q/NKdHEvvOWMLw0dS6WnO9uNEZKNKHYyGsED6hb1SS0yBI25qI1egVoAlxIcCTgFNYPRJKqaJylSSCWva7ix+7e8JM0a' >> /tmp/cv.zip.b64
+          echo 'fkdAo9Ki5QZhIUou4ZZXp4+P89nYh54FpIvVPIPPUOISvvL62Uadxcn0QwD7ewYFFk+o62dRDdyHyQQqyVck5iRQRR7Ti3YaINVI' >> /tmp/cv.zip.b64
+          echo '+PGD0aLMoeQFjiEsKnrUUulsDM4z4GmKpfHcoJYl6iQ80w4PlwchbhV7uA5ng+AvT7d3Ox9Y1ZjYEjB7106utSouVgZrh8ZyNH6V' >> /tmp/cv.zip.b64
+          echo 'JGPIexhiAbHDhSOS0EhJ4iBnPMviQNezy9G47bEnn2d3C0eQUNx6C9qvJXbz/e7x/tfl96vzH1czJspWGNRxwuyrKhP3xWg0jS4h' >> /tmp/cv.zip.b64
+          echo '9zvrHd+dfR1pz3mrONz8Rwume9hPSknkJbwoUTobQwWMd1gPMjycx15WiDIOl/csp0BvN7y9kd2ivqZ5nNjVUc7SZ0xf7wNLvKVL' >> /tmp/cv.zip.b64
+          echo 'Ns9ccFljB0jaW4y95H55uCwebO+lc/PSQ52BzOgGhxJCXZ0F6p5lfU+8ecJ2aY9UY6GG5DpbKLirw+3RxwaLvujO4HdwvDPvidiB' >> /tmp/cv.zip.b64
+          echo 'sPC3XjjVq6ivisqsKEnHxzZJor6nA/rQUW9STQ3QOKpObOA81LsZA20zmz9cnH+b/a1xNmMdDa/WA/kLhqJxE2qp/8qidf7AvU3/' >> /tmp/cv.zip.b64
+          echo '2uBQ3l/836f3s7arir6ZElMjVHkavvaSLHZTSkLX6T24lsvGtrXt6nX0B1BLAwQUAAAACACBlYVdAqr0+sMBAAC/BAAANgAAAENv' >> /tmp/cv.zip.b64
+          echo 'cmVWb2ljZS9zcmMvbWFpbi9qYXZhL2NvbS9jb3Jldm9pY2UvZ3JvdXAvR3JvdXAuamF2YXVTy27bMBC86yv2qAAGDbRHxQaKBk16' >> /tmp/cv.zip.b64
+          echo 'aBIg8AfQ1MZmQpEsSdlIGv97+RBlypB13J3ZnZ2hNGXvdIfAVEeYMnhQnCHZGdXrpqp4p5Vx8EYPlNCjIz+VUKaZlHvHBXmgdv+C' >> /tmp/cv.zip.b64
+          echo 'bqYzX91sft/58brfCs6ACWot3Ied8K8C/2nDD9QhvHJJBbw4w+UOJO2wud7WfshRmbaB5RJkLwSsQGmUEI+Z4cVjgDKG0jWh7XkP' >> /tmp/cv.zip.b64
+          echo 'm7slly1n1PkeiwiN5uqMcAioo0QzqwzdbUCsocNui8Z6SRKPMNh1u65vprStUgKpDCstty4IqxIgORU9qgs/FpfXLyZnLQqBN4O3' >> /tmp/cv.zip.b64
+          echo '4XN7bkngB0HB1lTJQ3z17GbspHG+nu2K1Tg32Hw24DTRO4jboXv0W2ovAQy63shh66kEJ+Ee+yPuKNF56wQfT/Pwp7C9RCc5U/A5' >> /tmp/cv.zip.b64
+          echo 'Cs/4k9IoOUNAF6ycB7fPYyIlq8hpSvS/UQsWXUEbsw38ZPfYDIY3F95lPNsje38e4sjZU+ew067MNEsaM1ylv+Dra6wR/NtTYevM' >> /tmp/cv.zip.b64
+          echo 'nossKqdtW0d7taAf8elkg0hoDdW5mw126oDXyEN3nn82+5fXPRMOsfwzPKL1Cr5/C+RT9R9QSwMEFAAAAAgAgZWFXZb7/iQfAgAA' >> /tmp/cv.zip.b64
+          echo 'HAYAAEMAAABDb3JlVm9pY2Uvc3JjL21haW4vamF2YS9jb20vY29yZXZvaWNlL25ldHdvcmsvSGFuZHNoYWtlSGFuZGxlci5qYXZh' >> /tmp/cv.zip.b64
+          echo 'nVRNbxoxEL3vrxjltNCNUXMsSqUEooCqpqgo7REZ7yxrsdgr2wtFFf+94/0AloJCMhcG78x74zdPzrlY8gWC0CsmtMG1lgKZQrfR' >> /tmp/cv.zip.b64
+          echo 'ZtkPArnKtXEnnweU/fJZv/lODSzhcyPFStQJ47lsgKRasPVnNiEydI9bh49FYt/ZPEWzRjPJ+PZlf96CWEmFwvDENY1tvgu1toTd' >> /tmp/cv.zip.b64
+          echo 'txxY0DwpJ932Ql/hZMbGMVJNItGQVL1uN4AujLiKbcqX+AVEJuk7cLu0kGgDr8MJKakIwkmtQKpER1ANAFzZDRrrETbSpZBq63ol' >> /tmp/cv.zip.b64
+          echo '7yfgkKO5zcuhqF4YdFBYjMFpmEtFvymW4Fb7CzMC6QV5Mc+kgEQqntEk3NrDaD7JCOtvABR1pXXc7RsON4PRw8twOnr49jQb3E3h' >> /tmp/cv.zip.b64
+          echo 'vmxpQuHmqDTcG4N9/zGcjYcR3KQN502n/z626d3g42wzg3m29ZxnSMnFMRhcSOsIplPL4OOcyVhT+ZzpOc9+okBJRWFLlwjCapER' >> /tmp/cv.zip.b64
+          echo 'VHuKIK1EjmBeJBHR2VyrGE0Hbr+2buWjdiH+QVE4DENfdDTWcbRMDeU14b59ahlZhBNOLflplE1sY6TDsXJHOi7QDbRK5CLs+HxC' >> /tmp/cv.zip.b64
+          echo '9gs7b4O8FjIOq2v7tvLvpbazCltUDUDUdkBU8VwAa01eJhU8jd8sbULQRHHNeLvmcHfRNH7Q35jRc4jh/09FvfpjQ7W3RU64ZldU' >> /tmp/cv.zip.b64
+          echo '9pHtXCHtyQPATrQm4r0Eu+AfUEsDBBQAAAAIAIGVhV0UKXiQZwUAAI0PAAA+AAAAQ29yZVZvaWNlL3NyYy9tYWluL2phdmEvY29t' >> /tmp/cv.zip.b64
+          echo 'L2NvcmV2b2ljZS9uZXR3b3JrL1ZvaWNlU2VydmVyLmphdmGFV0tz2zYQvvtXbHyiUhZum05n6te0Y2WSTOyxprbbQ8YHiIRENBTA' >> /tmp/cv.zip.b64
+          echo 'AqBsTcb/vbsAQfElhwdaBBb7+PbD7rri2Ve+FpDpDcu0EVstM8GUcE/afD07OpKbShs32L7CX3/Tr7Pp/YyXJbvC1w1XqNwcEFsb' >> /tmp/cv.zip.b64
+          echo 'XVfsA71fFwxvb3GB/grXyqGjbCOVyAxfOWaF2QoTvWd3/nNR8p0w75WTbnfgnBPPjt3jax/wv3zLSRGbc8fXhm8Ghkf7d3p6/xO+' >> /tmp/cv.zip.b64
+          echo '/sxzI6yd3gwHJ0VqJ0v2kdvihlcTO9OrDw+f5hjHydu3R/AWHuYLCLCcghGZkFthQahM5yIHjyus0Htc5CqHpdE8z7h1FlwhNqTA' >> /tmp/cv.zip.b64
+          echo 'aSildUIJY0EqMFwhXU7oJ4qAxbPgE4lrWgFH6S3SiRiAx0+OqnpZygyyklsLPoUhLYBwC5VbuC+M4Dl8OwJ8KiO33KFPUvESbTig' >> /tmp/cv.zip.b64
+          echo '6M4m9rq0CQ7YKbEOC71Tk0II5DnBlsIoIZdg/aeFCyTNEzTZOL9MZq9rutZqfQkVhijV+nuH+yRqTPZFtrrkmF4BS61LwTERtVJB' >> /tmp/cv.zip.b64
+          echo 'tTM13sQgHdDu4JxEENMpyNIxQLMmFfTYukINx+19/xHpdNz4To8rpGWefxedRLU7wQbudfPT7npruNlJi7cp3JyLjVYJxdUYe+mF' >> /tmp/cv.zip.b64
+          echo 'h7zNkc1r4qVZBIgTgh3qWuYYQMSdVbVLaC2Fux0KY1GpjRHK3cuNuJElMjuZzc6i+j9uETAjczE2VqukC4wzu86XdzukLiS6n8+E' >> /tmp/cv.zip.b64
+          echo 'oOmgRs9y58SXR1jWq+aIX/j1p99/e+wLPhWU9KTJ9mxglZ5+hYK8GjgR1hM0lZI9Vgq1dsXAn30IrCkTSV5NyHSKMGzJUmeB5YLq' >> /tmp/cv.zip.b64
+          echo 'Ch5ka0qi48kshfB17Y0S2COVcgUJqUKv67KcYe3HWq2I0kNJn2KLqUWuXqB5UnznP5MDeiMPSCeXyn4WuyQomBFNTk7w3hqLFyRE' >> /tmp/cv.zip.b64
+          echo 'tJRUkXxd81iMdO5hsp5bQVfq8R7VjgaI+NVisUA6IBITLtMTXTZ4BzALjbdj2ZfRSlu9Ec7Bgb3wC943lxWQvH/OROUk1mwxZBUh' >> /tmp/cv.zip.b64
+          echo '1xKuvfzs+vbDh/d/MbwiGouCX2t6C2AftYXIj1MQHcsvvbvbFjLZaTRJn1BdT8bte5/71qmPosQSxSovlfQp0fGEIoqHI8+McLVR' >> /tmp/cv.zip.b64
+          echo 'TeGkB9nwM4O5xAvgfFU6BV7nUsNaY3/UqtxRNyR20CZyxjjsiu1xz85mMZY1n//M4XVahI3XXYyn30Qfv/mQ73XcSRGjFCLrVry0' >> /tmp/cv.zip.b64
+          echo 'iHeMJCLdxPILCxUfsoIrJTAagXjutBKxeYe+XQhOrX1P9i1v2kNbucllr+t29XoA4dje/R6tVtpAKNMbsVlimKdBPem78StUjScq' >> /tmp/cv.zip.b64
+          echo 'HGl+E84w8V+NUQ+9mEWcgtQkTAcuBD2RCvvdLpDvGCyMfpYboqCfmU4hx97DFV6ArBDZV3iSroB3czJV6tVqjwk2XxLtUpYcv9Jq' >> /tmp/cv.zip.b64
+          echo 'JdfJLIy280bZ3gEP1cQFqBCzEFYI33f4mS8qXqzp5N2la1Q+htWzjYQesDui+CFYp4txrrE3Csip7YeKhpljERNMw95HvzUAn4zn' >> /tmp/cv.zip.b64
+          echo 'cH7hoWlT13Gnn7/OHLBP3VRVaRR5ijluUF06aFjp4aqStpNVpa2kwsh7DB6Vd+D4FxGI/QDNJcHq4FIEuWHZiRLjUaKZDXJsoKHN' >> /tmp/cv.zip.b64
+          echo 'hXn9H+TYjcCmGv3t+NnHt2nkJJdMTAKkOPXqm1kg9aEMelVcGneriRYi1wrpTaNXPzudEYq8CUPYDVpAlvbzdOcMTbObsPedPlAd' >> /tmp/cv.zip.b64
+          echo 'bgGTGeiUpMrDEl2gf/pYKXGM5GVy/IV0BsY8wjH80HrTryFTwRW1y/WTHxI7k7k/dRa6T5gPWz+aHGWltiLxI+jL0f9QSwMEFAAA' >> /tmp/cv.zip.b64
+          echo 'AAgAgZWFXUnhjfzwAAAArgEAAEIAAABDb3JlVm9pY2Uvc3JjL21haW4vamF2YS9jb20vY29yZXZvaWNlL25ldHdvcmsvQ29yZVZv' >> /tmp/cv.zip.b64
+          echo 'aWNlSGVscGVyLmphdmFlUD1PxDAM3fsrPLYDuZ3qxABIsCGhYzepe4SmSeQ4RSd0/500/UACL35+9nt2ElAPeCbQflTaM03eaFKO' >> /tmp/cv.zip.b64
+          echo '5Mvz0FaVGYNn+dO+z+htRu3WzwI1GkeasRcViSfizUW9lvLF4oX40YmRy6/xJ06okhirTqfnh8yH9G6Nht44tKAtxgj7uieygRi+' >> /tmp/cv.zip.b64
+          echo 'K8ixDkZByen/DgilqGdfSMl0zSqcw/RQzxwcj+CStQ0wSWJXinYfW8n9AHUmKWBZVzebHu5K2oVb3C6GcDhAJIGe/QjL7wBqTflx' >> /tmp/cv.zip.b64
+          echo 'k0GQDybsbiL2BNb7IQUwDgL7Lmkx3hXba3WtfgBQSwMEFAAAAAgAgZWFXY1CepTKAQAAUwUAAD4AAABDb3JlVm9pY2Uvc3JjL21h' >> /tmp/cv.zip.b64
+          echo 'aW4vamF2YS9jb20vY29yZXZvaWNlL25ldHdvcmsvQ2FsbFBhY2tldHMuamF2YbVUTU/jMBC951eMOCVVcLQct2Kl4laoUulWlN1r' >> /tmp/cv.zip.b64
+          echo '5DqTYuF8yHHarRD/nXGTFMJSRJGYi0eZj/fejJ1SyAexRpBFxmRhcFMoiSxHuy3Mw9DzVFYWxr4Jc/L+Om/YxamApWJllMxk6zBR' >> /tmp/cv.zip.b64
+          echo 'qq6Rytds84MtCAzt1c7iVZ1WJxYv0WzQLLTYzQ/fey0ylaM0IrVdYR/vSG5tlWbTBHOrUoWGJEeDAfCLZbS84FDuO1SQFgbsPUKi' >> /tmp/cv.zip.b64
+          echo 'DEp7LoXWkOpiC76QEksLESQoNXUlzxCzgMEg8sp6pZWEVOVCg9SiqoBT6aLt+ugBWZtUWWEPuS+EgI9ms/h2Or+OHaFLor99FfYP' >> /tmp/cv.zip.b64
+          echo 'u2A3v8fxdBzCmWMXOxJnwfDTCCPOJ4u7mIR/HqPRfgrKeMJn0/nkNJh2sg7nHSC6kgkYXKvKUo+gHaqz924M6zKvdbES+hYlqo3D' >> /tmp/cv.zip.b64
+          echo '7s8gBL/aV4dQUr0770NY1WkIJoDzXweMzppshv9Q1hZ93yXBi6A1Wrf4G5HTYyOWrBmd3zR34T+1SvyAbPh1/q+m++0C2qUcV/B0' >> /tmp/cv.zip.b64
+          echo 'dFkV5smo0U/rgmhAT0PRLfgJfH++UezS/99P/1/CMCvtjtDp1RHyB8DjlvdpyL3Jfgj95D0DUEsDBBQAAAAIAIGVhV2lpjkzNQEA' >> /tmp/cv.zip.b64
+          echo 'AL4CAAA0AAAAQ29yZVZvaWNlL3NyYy9tYWluL2phdmEvY29tL2NvcmV2b2ljZS9jYWxsL0NhbGwuamF2YXVSy26DMBC88xV7BAn5' >> /tmp/cv.zip.b64
+          echo 'A4qiKiKo4tAcmqR319kkbs2j9oJURfx7/UpL0tRCsLuamZ1d03PxwY8IomuY6DSOnRTIBFeqSBLZ9J0meOcjZwNJxXa7emXr/fCm' >> /tmp/cv.zip.b64
+          echo 'pAChuDFQWiycE7An1rEdGtgQJ4QzvNTrJ/vksCy39WuVQ7VeVSuYksDQcnS4g2y5AicPrjfqPHyxuANTXXsEQ1wT7pcEC9h8GULr' >> /tmp/cv.zip.b64
+          echo 'f9AaW9rKBp+lUtKk2TU9eDL+vQgZi/6KZD6Bmym9cvObYBandYdO0rCAsYohKGZVvFTjINNVGy96RCo9L7XCoJEG3f4oTf/C8Q8c' >> /tmp/cv.zip.b64
+          echo '78E7OlllHxpUhxnHpQw/B65MGtpl8BiV4OG+g7BAa8EHcwd+qTdo+y/tbZsIjst3HL+fyzWYG5a/3dAiXPBNm1B0pCn5BlBLAwQU' >> /tmp/cv.zip.b64
+          echo 'AAAACACBlYVdmEcuMGAEAABEDAAAOwAAAENvcmVWb2ljZS9zcmMvbWFpbi9qYXZhL2NvbS9jb3Jldm9pY2UvY2FsbC9DYWxsTWFu' >> /tmp/cv.zip.b64
+          echo 'YWdlci5qYXZhzVbhaiM3EP7vp5jLr93grJ1fhbhNMbZpQ88hnH2Boy1Ft5ZtNWtpkbR2TM4QrhRaKJSWQl+jlB53vZL0Fdav0Cfp' >> /tmp/cv.zip.b64
+          echo 'SNq11/b62vwodMHrlTQazXwz34xiEl6REYVQTIJQSDoVLKRBSKKoUamwSSyk3lpr4del+WqUr5OYrWWaMdsjNpIiiYOPzLtLOJog' >> /tmp/cv.zip.b64
+          echo 'V4Kc6mDCOA0lGepAUTmlMujmEz07frcwTs6EvAqc7EVE5lR2uGZ6vmefptc66ONr7fWXZEqCRLMoOMTJ2uEhtJmkoYbjI8GPjsFg' >> /tmp/cv.zip.b64
+          echo 'pGDG9Bgk4yPQbEJFoqtAwpDGujagYYT6wXtWOwfBAUeUaz+Aw1olTp5HLMQpohS0UFEGAdxUAJ9YsinRFIaMkwiKGIGFTTVKxLok' >> /tmp/cv.zip.b64
+          echo 'fv/p07N21So8BcYRcGPYB+jrDD4mamxETj2/AVCrWfsphaNTa74RNDP/QjEJNZvSUrVWcUykZiGLCddGeyZulTvtzvmC216Jiz7c' >> /tmp/cv.zip.b64
+          echo 'gB4z5RJF4XGZ67DYUPNciIgSDkrjsUant5Up4HKiCsYH5/XGgPoZ6ubZTRhAvSOq8fwst3Dg1nPj/fWUl2lsrBSyIXi5BkQsiSJ4' >> /tmp/cv.zip.b64
+          echo '8WIVG+QD14Rx9Qmd53vNusOsbNUHSXUiOQxJpOj6HOO59SeLi0Uid3bXqvz8ONGZZidVkHFWI6P4oEuVQlc9Q5AgYppKEnkHnyX1' >> /tmp/cv.zip.b64
+          echo 'evM94v6i9Mfl1+l9+tvy++W36Zv0d0hfp7/ixB3+3j6CZ/DX7U+Q/rm8xcU7FHq5/K4K5272fvkyfZv+YaXfmJUDvwpaJkWTM7fN' >> /tmp/cv.zip.b64
+          echo 'rJssTwNHPm9PeIsorTCQdCKmtDx0TtYFbh/0RgZh0j2NnPHMEYH9DJqt/tllp6AxC+s7QN+SMJnVskH0/B3ZYpENWs3Hj79otlqd' >> /tmp/cv.zip.b64
+          echo 'i36nHTA+NVHC1Mzw2NrKhWbDuctZZRercJD+vA7YRqQOHh6GrPj9P+LQOW932g/zvpCRyx/SuwcggN1tAMgZS0DrfqEe7sMgC3uG' >> /tmp/cv.zip.b64
+          echo 'QHHDP8OwkzwFHAOhx5gGRYX+fwPY6/QXHL5a3i6/KQKWYWO655OEK6BYQedZJcWOGV6dAL2Osa9CwglXMyrpwPYjZfvkNq5mx576' >> /tmp/cv.zip.b64
+          echo 'XoQ2EtjNuJghsr250hTvHYmU2H372KO7LIqY8jaqoc67d9c0mhWxLP0EH7IRMsm4/QQt6zvJHg3hEI7r9XpJWcWj5LxHNW5z0Tgb' >> /tmp/cv.zip.b64
+          echo 'erbVrm3MQ2rMPAJ71CWJEuraSc90MzpoogY4XRvnbynYDU5RUSmn7/H9FZboV5tZvTe782dRKRHbYuDCL2OEJQFa1bTpeYGOccxJ' >> /tmp/cv.zip.b64
+          echo 'Rw1r9S4r1pTAfV4mtUPBcNVSP3R/JxDmGV/ckpuT3WpsJm2ituJiFXra3uYmalQ0aygkOJNx74ntsGb06ec35WV6NYNhWGxHreSS' >> /tmp/cv.zip.b64
+          echo 'EYPzZBNzTCK8BZm17VPg0bbndjcsUFKHY/A616buM7x3shHHfB6gEZshxJuapEpEU2TclJGclA45QIpozGcETQyS0CqaMYPMOtgZ' >> /tmp/cv.zip.b64
+          echo 'tovK31BLAQIUAxQAAAAIAIGVhV2ptnyYJgAAACQAAAAUAAAAAAAAAAAAAACkgQAAAABDb3JlVm9pY2UvLmdpdGlnbm9yZVBLAQIU' >> /tmp/cv.zip.b64
+          echo 'AxQAAAAIAIGVhV37F8M1iQAAAMgAAAAZAAAAAAAAAAAAAACkgVgAAABDb3JlVm9pY2Uvc2V0dGluZ3MuZ3JhZGxlUEsBAhQDFAAA' >> /tmp/cv.zip.b64
+          echo 'AAgAgZWFXV4UldHDAQAAogMAABYAAAAAAAAAAAAAAKSBGAEAAENvcmVWb2ljZS9idWlsZC5ncmFkbGVQSwECFAMUAAAACACBlYVd' >> /tmp/cv.zip.b64
+          echo 'f59SOPsCAABiBQAAEwAAAAAAAAAAAAAApIEPAwAAQ29yZVZvaWNlL1JFQURNRS5tZFBLAQIUAxQAAAAIAIGVhV11v6OnrQAAAAEB' >> /tmp/cv.zip.b64
+          echo 'AAAbAAAAAAAAAAAAAACkgTsGAABDb3JlVm9pY2UvZ3JhZGxlLnByb3BlcnRpZXNQSwECFAMUAAAACACBlYVdg+WdVnYCAADDBQAA' >> /tmp/cv.zip.b64
+          echo 'JAAAAAAAAAAAAAAApIEhBwAAQ29yZVZvaWNlLy5naXRodWIvd29ya2Zsb3dzL01haW4ueW1sUEsBAhQDFAAAAAgAgZWFXeCAJoE4' >> /tmp/cv.zip.b64
+          echo 'AQAASAIAACwAAAAAAAAAAAAAAKSB2QkAAENvcmVWb2ljZS9zcmMvbWFpbi9yZXNvdXJjZXMvZmFicmljLm1vZC5qc29uUEsBAhQD' >> /tmp/cv.zip.b64
+          echo 'FAAAAAgAgZWFXb9OBrgcBAAAXwQAADYAAAAAAAAAAAAAAKSBWwsAAENvcmVWb2ljZS9zcmMvbWFpbi9yZXNvdXJjZXMvYXNzZXRz' >> /tmp/cv.zip.b64
+          echo 'L2NvcmV2b2ljZS9pY29uLnBuZ1BLAQIUAxQAAAAIAIGVhV24Aw0IEwIAAMcFAAA0AAAAAAAAAAAAAACkgcsPAABDb3JlVm9pY2Uv' >> /tmp/cv.zip.b64
+          echo 'c3JjL21haW4vamF2YS9jb20vY29yZXZvaWNlL0NvcmVWb2ljZS5qYXZhUEsBAhQDFAAAAAgAgZWFXckO5nDMAQAArAQAAEEAAAAA' >> /tmp/cv.zip.b64
+          echo 'AAAAAAAAAKSBMBIAAENvcmVWb2ljZS9zcmMvbWFpbi9qYXZhL2NvbS9jb3Jldm9pY2UvY2xpZW50L0NvcmVWb2ljZUNsaWVudC5q' >> /tmp/cv.zip.b64
+          echo 'YXZhUEsBAhQDFAAAAAgAgZWFXbVACV/lAAAA3wEAAD4AAAAAAAAAAAAAAKSBWxQAAENvcmVWb2ljZS9zcmMvbWFpbi9qYXZhL2Nv' >> /tmp/cv.zip.b64
+          echo 'bS9jb3Jldm9pY2UvY2xpZW50L0NhbGxIdWRTdGF0ZS5qYXZhUEsBAhQDFAAAAAgAgZWFXeiL4VD9AQAAuAMAAEUAAAAAAAAAAAAA' >> /tmp/cv.zip.b64
+          echo 'AKSBnBUAAENvcmVWb2ljZS9zcmMvbWFpbi9qYXZhL2NvbS9jb3Jldm9pY2UvY2xpZW50L0NvcmVWb2ljZU1lbnVTY3JlZW4uamF2' >> /tmp/cv.zip.b64
+          echo 'YVBLAQIUAxQAAAAIAIGVhV2g01+CWAQAAD8KAAA9AAAAAAAAAAAAAACkgfwXAABDb3JlVm9pY2Uvc3JjL21haW4vamF2YS9jb20v' >> /tmp/cv.zip.b64
+          echo 'Y29yZXZvaWNlL2NsaWVudC9IdWRSZW5kZXJlci5qYXZhUEsBAhQDFAAAAAgAgZWFXbWNd4DpAQAALgUAADoAAAAAAAAAAAAAAKSB' >> /tmp/cv.zip.b64
+          echo 'rxwAAENvcmVWb2ljZS9zcmMvbWFpbi9qYXZhL2NvbS9jb3Jldm9pY2UvY2xpZW50L0tleWJpbmRzLmphdmFQSwECFAMUAAAACACB' >> /tmp/cv.zip.b64
+          echo 'lYVdjAJveIkBAAD/AwAAPwAAAAAAAAAAAAAApIHwHgAAQ29yZVZvaWNlL3NyYy9tYWluL2phdmEvY29tL2NvcmV2b2ljZS9jbGll' >> /tmp/cv.zip.b64
+          echo 'bnQvVm9pY2VIdWRTdGF0ZS5qYXZhUEsBAhQDFAAAAAgAgZWFXWOcfMhNAgAARwUAADgAAAAAAAAAAAAAAKSB1iAAAENvcmVWb2lj' >> /tmp/cv.zip.b64
+          echo 'ZS9zcmMvbWFpbi9qYXZhL2NvbS9jb3Jldm9pY2UvY29uZmlnL0NvbmZpZy5qYXZhUEsBAhQDFAAAAAgAgZWFXVi6oPIsAgAADQYA' >> /tmp/cv.zip.b64
+          echo 'ADsAAAAAAAAAAAAAAKSBeSMAAENvcmVWb2ljZS9zcmMvbWFpbi9qYXZhL2NvbS9jb3Jldm9pY2UvYXBpL0NvcmVWb2ljZUFwaS5q' >> /tmp/cv.zip.b64
+          echo 'YXZhUEsBAhQDFAAAAAgAgZWFXY2S6f0iAwAABwoAADwAAAAAAAAAAAAAAKSB/iUAAENvcmVWb2ljZS9zcmMvbWFpbi9qYXZhL2Nv' >> /tmp/cv.zip.b64
+          echo 'bS9jb3Jldm9pY2Uvdm9pY2UvVm9pY2VQYWNrZXQuamF2YVBLAQIUAxQAAAAIAIGVhV13aGNB2AEAAA8EAAA+AAAAAAAAAAAAAACk' >> /tmp/cv.zip.b64
+          echo 'gXopAABDb3JlVm9pY2Uvc3JjL21haW4vamF2YS9jb20vY29yZXZvaWNlL3ZvaWNlL0F1ZGlvUGlwZWxpbmUuamF2YVBLAQIUAxQA' >> /tmp/cv.zip.b64
+          echo 'AAAIAIGVhV0V3SROhwYAAPYUAAA8AAAAAAAAAAAAAACkga4rAABDb3JlVm9pY2Uvc3JjL21haW4vamF2YS9jb20vY29yZXZvaWNl' >> /tmp/cv.zip.b64
+          echo 'L3ZvaWNlL1ZvaWNlQ2xpZW50LmphdmFQSwECFAMUAAAACACBlYVd+brAuEoCAACZBQAAQwAAAAAAAAAAAAAApIGPMgAAQ29yZVZv' >> /tmp/cv.zip.b64
+          echo 'aWNlL3NyYy9tYWluL2phdmEvY29tL2NvcmV2b2ljZS92b2ljZS9FbnZpcm9ubWVudEVmZmVjdHMuamF2YVBLAQIUAxQAAAAIAIGV' >> /tmp/cv.zip.b64
+          echo 'hV0mLyBJiwIAAP8GAAA9AAAAAAAAAAAAAACkgTo1AABDb3JlVm9pY2Uvc3JjL21haW4vamF2YS9jb20vY29yZXZvaWNlL2dyb3Vw' >> /tmp/cv.zip.b64
+          echo 'L0dyb3VwTWFuYWdlci5qYXZhUEsBAhQDFAAAAAgAgZWFXQKq9PrDAQAAvwQAADYAAAAAAAAAAAAAAKSBIDgAAENvcmVWb2ljZS9z' >> /tmp/cv.zip.b64
+          echo 'cmMvbWFpbi9qYXZhL2NvbS9jb3Jldm9pY2UvZ3JvdXAvR3JvdXAuamF2YVBLAQIUAxQAAAAIAIGVhV2W+/4kHwIAABwGAABDAAAA' >> /tmp/cv.zip.b64
+          echo 'AAAAAAAAAACkgTc6AABDb3JlVm9pY2Uvc3JjL21haW4vamF2YS9jb20vY29yZXZvaWNlL25ldHdvcmsvSGFuZHNoYWtlSGFuZGxl' >> /tmp/cv.zip.b64
+          echo 'ci5qYXZhUEsBAhQDFAAAAAgAgZWFXRQpeJBnBQAAjQ8AAD4AAAAAAAAAAAAAAKSBtzwAAENvcmVWb2ljZS9zcmMvbWFpbi9qYXZh' >> /tmp/cv.zip.b64
+          echo 'L2NvbS9jb3Jldm9pY2UvbmV0d29yay9Wb2ljZVNlcnZlci5qYXZhUEsBAhQDFAAAAAgAgZWFXUnhjfzwAAAArgEAAEIAAAAAAAAA' >> /tmp/cv.zip.b64
+          echo 'AAAAAKSBekIAAENvcmVWb2ljZS9zcmMvbWFpbi9qYXZhL2NvbS9jb3Jldm9pY2UvbmV0d29yay9Db3JlVm9pY2VIZWxwZXIuamF2' >> /tmp/cv.zip.b64
+          echo 'YVBLAQIUAxQAAAAIAIGVhV2NQnqUygEAAFMFAAA+AAAAAAAAAAAAAACkgcpDAABDb3JlVm9pY2Uvc3JjL21haW4vamF2YS9jb20v' >> /tmp/cv.zip.b64
+          echo 'Y29yZXZvaWNlL25ldHdvcmsvQ2FsbFBhY2tldHMuamF2YVBLAQIUAxQAAAAIAIGVhV2lpjkzNQEAAL4CAAA0AAAAAAAAAAAAAACk' >> /tmp/cv.zip.b64
+          echo 'gfBFAABDb3JlVm9pY2Uvc3JjL21haW4vamF2YS9jb20vY29yZXZvaWNlL2NhbGwvQ2FsbC5qYXZhUEsBAhQDFAAAAAgAgZWFXZhH' >> /tmp/cv.zip.b64
+          echo 'LjBgBAAARAwAADsAAAAAAAAAAAAAAKSBd0cAAENvcmVWb2ljZS9zcmMvbWFpbi9qYXZhL2NvbS9jb3Jldm9pY2UvY2FsbC9DYWxs' >> /tmp/cv.zip.b64
+          echo 'TWFuYWdlci5qYXZhUEsFBgAAAAAdAB0AKgsAADBMAAAAAA==' >> /tmp/cv.zip.b64
+          base64 -d /tmp/cv.zip.b64 > /tmp/CoreVoice.zip
+          echo "Decoded zip: $(wc -c < /tmp/CoreVoice.zip) bytes, md5: $(md5sum /tmp/CoreVoice.zip | cut -d' ' -f1)"
+          rm -rf _unpacked && mkdir -p _unpacked
+          unzip -o /tmp/CoreVoice.zip -d _unpacked > /dev/null
+          shopt -s dotglob
+          if [ -d _unpacked/CoreVoice ]; then
+            cp -a _unpacked/CoreVoice/. .
+          else
+            cp -a _unpacked/. .
+          fi
+          rm -rf _unpacked
+          shopt -u dotglob
+          echo "--- Repository root after unpack:"
+          ls -la
+          if [ ! -f build.gradle ] || [ ! -f settings.gradle ]; then
+            echo "ERROR: build.gradle/settings.gradle not found after unpack!"
+            find . -maxdepth 3 \( -name "*.gradle" -o -name "*.zip" \)
+            exit 1
+          fi
+          echo "build.gradle and settings.gradle are in place"
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Set up Gradle 8.8 (Loom-compatible)
+        uses: gradle/actions/setup-gradle@v3
+        with:
+          gradle-version: "8.8"
+
+      - name: Build mod
+        run: gradle build --no-daemon -p .
+
+      - name: Upload built jars
+        uses: actions/upload-artifact@v4
+        with:
+          name: CoreVoice-jars
+          path: build/libs/*.jar
